@@ -3151,6 +3151,8 @@ SOFTWARE.
           const v2 = dummyVector2.clone().fromArray((args.XY));
           storedRaycast = new THREE.Raycaster();
           storedRaycast.setFromCamera(v2, camera );
+
+          storedRaycast.userData = storedRaycast.intersectObject( scene );
         }
         getRaycast(args) {
           const r = storedRaycast.userData;
